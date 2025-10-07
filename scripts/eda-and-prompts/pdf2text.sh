@@ -1,0 +1,2 @@
+PAPER=$(cat $1)
+./llmcli <<< "This text is converted from pdf and is a mess. Fix it and output the result. Remove pagination etc. Don't output any thing like: 'This is the result of ..' -- only print the actual paper content. Paper content: $PAPER"

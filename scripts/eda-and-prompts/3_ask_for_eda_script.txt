@@ -1,0 +1,43 @@
+# Step 1
+!cd data/zenodo/5461803/data && find .
+/add data/zenodo/5461803/record.json
+
+I want Zenodo records for single-cell RNA-seq convertible to this format:
+
+The final goal:
+- a unified AnnDatata of T-cells with an `obs.batch_col` (a string that batches all metadata in this order: "T-cell-subtype|perturbation-type|time-point|donor-type|donor-id|tissue-or-organ|extra-stuff" (put None if any of these are not present)) and `obs.is_control` (a boolean that indicates is this a control or treatment for exactly the same `batch_col`). Note that perturbation can be among CRISPRs, drug, miRNA, vaccine, and many more, or even `no-perturbation`.
+- Then create two umaps plots and save each as a PNG image. One umap shows different T-cell subtypes as subplots and color codes different perturbations (one subplot per subtype), the other shows different perturbations as subplots and color codes different T-cell subtypes (one subplot per perturbations). By perturbation through out this prompt I mean individual perturbation types (e.g., IFN-alpha2, IFN-beta, IFN-gamma, etc.) not just generic categories.
+- Also, create a json file that has the above mentioned keys as keys, and their values as a list of `dict(slug,long-description)`s where `long-description` is at least a couple of sentences. So, The final deliverables should include: AnnData file with batch_col and is_control named tcells_converted.h5ad, JSON metadata file named metadata_descriptions.json, and UMAP visualization plots, saved as images named tcells_umap_by_perturbation.png and tcells_umap_by_subtype.png. However, this is the ultimate goal, but you need first to make sense of data.
+You can see a list of data files and the paper(s) for this record attached. Please write a minimal EDA script in Python in `<record-dir>/eda.py` which shows you what you need to accomplisg the goal. I'll run the code and send you the output, so that if you need more information, you can change or ammend yout code. BUT I TOLD YOU: DONT RUSH to the goal, when you have everything ready, tell me, and proceed to writing `<record-dir>/convert.py` after my consent. Also, if the data is not convertible to the final format tell me, and we'll move to the next record. So, let's explore the data first, but please keep it minimal. For example, you don't need to to quality control. Just take neccessary steps.
+Note: save all resulting files in <record-dir>/eda
+Note: make sure to call .obs_names_make_unique() after reading h5 files
+Note: don't request loading other eda files in this repo. Each record is unique.
+
+# Step 2
+Can you write a third file that creates from tcells_converted.h5ad some plots about differential expression (what genes are expressed more, etc)? 
+
+# Step 3
+Can you find the highly variable geneses across 
+
+
+---
+
+!cd data/zenodo/5461803/data && find .
+/add data/zenodo/5461803/record.json website/data/datasets-schema.json 
+
+I want Zenodo records for single-cell RNA-seq convertible to the json scheme above. Please write a minimal EDA script in Python in `<record-dir>/eda.py` which shows you if (and if yes, how) the record has data convertible to this format or not. Use the EDA script to show what you need to decide. I'll run the code and send you the output, so that if you need more information, you can change or ammend yout code. The next step if the repo is really useful is that you write a `<record-dir>/convert.py` that generates a `<record-dir>/converted_data/` folder which includes a `datasets.json` that adhers to the above scheme and a list of h5ad files in `<record-dir>/converted_data/h5ads`. BUT DONT RUSH to the next step; for now please focus on EDA, and only if the repo is useful and after asking me, proceed to writing `<record-dir>/convert.py`. Also, if the data is not convertible to the final format tell me, and we'll move to the next record. So, let's explore the data first, but please keep it minimal. For example, you don't need to to quality control. Just take neccessary steps.
+Note: save all files resulting from EDA in `<record-dir>/eda`
+Note: make sure to call .obs_names_make_unique() after reading h5 and h5ad files
+Note: don't request loading other eda files in this repo. Each record is unique.
+Note: R and rpy2 are installed in your enviroment
+Note: Don't put decision text in the code (such as ``` print("This record contains:")                                                                             
+    print("- Single-cell RNA-seq data for CD4+ and CD8+ T cells")                                              
+    print("- Data from multiple cancer types and datasets")```)
+Note: If you can't install an R package, don't work around it at all. Fix that first.
+
+so you sure this record is convertible to `schema`? 
+
+Step 2: find the mapping strategy
+
+12:13
+
